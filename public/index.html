@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internal Time Logs</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <header>
+        <p class="eyebrow">Internal Use Only</p>
+        <h1>Employee Time Log</h1>
+        <p class="subhead">Submit your time log and the admin will receive a CSV attachment.</p>
+      </header>
+
+      <form id="time-log-form">
+        <label class="field">
+          <span>Client name</span>
+          <input type="text" name="clientName" placeholder="Acme Corp" required />
+        </label>
+
+        <div class="field-group">
+          <label class="field">
+            <span>Start time</span>
+            <input type="datetime-local" name="startTime" required />
+          </label>
+          <label class="field">
+            <span>End time</span>
+            <input type="datetime-local" name="endTime" required />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Description</span>
+          <textarea name="description" rows="4" placeholder="Describe the work completed" required></textarea>
+        </label>
+
+        <button type="submit" class="primary">Submit time log</button>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div id="download" class="download"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
